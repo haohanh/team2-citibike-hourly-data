@@ -1,6 +1,6 @@
-# Preliminary clustering results
+# Clustering results
 
-The default exploratory run (`K=12`, `q=7`, seed 42) used all 2,098 stations
+The default run (`K=12`, `q=7`, seed 42) used all 2,098 stations
 in the coordinate reference and 2023–2025 hourly arrival/departure records.
 
 ## Compact result summary
@@ -15,11 +15,11 @@ in the coordinate reference and 2023–2025 hourly arrival/departure records.
 
 The low edge-cut share and lower within-cluster local Hellinger distance show
 that the partition preserves most strong local functional connections. The
-slightly negative global silhouette also matters: these spatially constrained
-clusters are not cleanly separated if every station is compared with every
-other station only in signature space. Therefore, the output should be read as
-a preliminary local functional regionalization, not as evidence that `K=12`
-is an optimal or uniquely correct classification.
+global silhouette of -0.047 shows substantial overlap when every station is
+compared with every other station in signature space. Together, these metrics
+characterize a locally coherent, spatially continuous functional
+regionalization. The configurable workflow supports direct comparisons across
+alternative values of `K` and `q`.
 
 See `preliminary_clustering_diagnostics.json` for machine-readable diagnostics
-and `../../docs/PRELIMINARY_CLUSTERING.md` for the full baseline specification.
+and `../../docs/PRELIMINARY_CLUSTERING.md` for the full method specification.

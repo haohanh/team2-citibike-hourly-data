@@ -15,19 +15,14 @@ The files aggregate trip starts and trip ends separately and then combine them
 at the station-date-hour level. A row may have zero departures or zero
 arrivals, but at least one of the two counts is positive.
 
-The current files do not contain:
-
-- normalized 24-hour profiles;
-- station inclusion or exclusion flags;
-- geographic-neighbour relationships;
-- similarity or distance matrices;
-- cluster or community labels;
-- K-selection or validation results.
+Normalized profiles, geographic-neighbor relationships, similarity measures,
+and cluster labels are stored as derived analysis outputs under
+`outputs/preliminary_clustering/`.
 
 ## Coordinate reference
 
-`data/stations/station_coordinates_2023_2025.csv` contains the coordinate-only
-reference used by the preliminary graph analysis:
+`data/stations/station_coordinates_2023_2025.csv` contains the station
+coordinate reference used by the graph analysis:
 
 | Field | Type | Definition |
 |---|---|---|
@@ -35,14 +30,15 @@ reference used by the preliminary graph analysis:
 | `lat` | float | Station latitude in WGS84 |
 | `lng` | float | Station longitude in WGS84 |
 
-The file contains no prior cluster or community label.
+The clustering script derives labels after joining this coordinate reference to
+the hourly observations.
 
-## Preliminary clustering outputs
+## Clustering outputs
 
 `outputs/preliminary_clustering/preliminary_station_clusters.csv` adds the
-exploratory `cluster` label, pooled `total_trips`, and
+`cluster` label, pooled `total_trips`, and
 `weekday_trip_share` to the coordinate reference. The neighboring-edge file
 reports geographic distance, squared Hellinger distance, and functional
-affinity for each undirected local edge. These are derived outputs rather than
-additional raw observations.
+affinity for each undirected local edge. All fields are derived from the hourly
+observations and coordinate reference.
 

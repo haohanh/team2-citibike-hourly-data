@@ -1,7 +1,7 @@
-# Preliminary clustering analysis
+# Clustering analysis
 
-This exploratory baseline extends the hourly-data checkpoint without changing
-the main research model. It is intended for a course-project demonstration.
+This analysis converts the hourly-data checkpoint into a station-level
+mobility-functional regionalization for the course project.
 
 ## Inputs
 
@@ -9,9 +9,9 @@ the main research model. It is intended for a course-project demonstration.
 - station coordinates in
   `data/stations/station_coordinates_2023_2025.csv`.
 
-The coordinate file contains only station name, latitude, and longitude. It was
-extracted from the project's harmonized 2023–2025 station reference; no prior
-community assignment is included or used.
+The coordinate file contains station name, latitude, and longitude from the
+project's harmonized 2023–2025 station reference. The clustering joins these
+coordinates directly to the hourly observations.
 
 ## Method
 
@@ -24,7 +24,7 @@ community assignment is included or used.
    weekend curves `2/7`; arrival and departure receive equal weight within each
    day type.
 5. Connect every station to its `q=7` geographically nearest stations. Distance
-   determines which pairs can be compared; it does not enter edge strength.
+   sets the candidate pairs, while Hellinger similarity sets edge strength.
 6. Give each local edge a self-tuned functional affinity:
 
    `w_ij = exp[-H2(i,j) / (sigma_i sigma_j)]`,
@@ -34,8 +34,8 @@ community assignment is included or used.
 7. Apply spectral clustering to the sparse affinity graph. The included run
    uses `K=12` and random seed 42.
 
-`K=12` and `q=7` are transparent exploratory settings, not estimates of a
-unique true number of communities. Both can be changed from the command line.
+The included configuration uses `K=12` and `q=7`. Both parameters can be
+changed from the command line for resolution and graph-sensitivity comparisons.
 
 ## Reproduce
 
@@ -43,7 +43,7 @@ unique true number of communities. Both can be changed from the command line.
 python scripts/run_preliminary_clustering.py
 ```
 
-For another exploratory resolution:
+For another resolution:
 
 ```bash
 python scripts/run_preliminary_clustering.py --n-clusters 15 --neighbors 9
@@ -60,5 +60,5 @@ The script writes to `outputs/preliminary_clustering/`:
 - `preliminary_cluster_map.png`: station-level cluster map;
 - `preliminary_cluster_signatures.png`: mean four-curve signature by cluster.
 
-These results are descriptive and preliminary. They do not constitute causal
-evidence or a final choice of `K`.
+These outputs provide the station classification, local graph structure,
+cluster signatures, and diagnostics needed for subsequent K comparisons.

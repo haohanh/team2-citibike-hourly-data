@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Exploratory station clustering from hourly flows and local geography.
+"""Station clustering from hourly flows and local geography.
 
-The script intentionally implements a compact course-project baseline rather
-than the full research pipeline. It forms four normalized 24-hour station
-profiles, measures functional dissimilarity with squared Hellinger distance,
-weights a geographic nearest-neighbor graph by functional similarity, and
-partitions the graph with spectral clustering.
+The script forms four normalized 24-hour station profiles, measures functional
+dissimilarity with squared Hellinger distance, weights a geographic
+nearest-neighbor graph by functional similarity, and partitions the graph with
+spectral clustering.
 """
 from __future__ import annotations
 
@@ -214,7 +213,7 @@ def plot_map(stations: pd.DataFrame, output: Path) -> None:
         alpha=0.9,
         linewidths=0,
     )
-    ax.set_title("Preliminary mobility-functional station clusters (2023–2025)")
+    ax.set_title("Mobility-functional station clusters (2023–2025)")
     ax.set_xlabel("Longitude")
     ax.set_ylabel("Latitude")
     ax.set_aspect("equal", adjustable="datalim")
@@ -227,7 +226,7 @@ def plot_map(stations: pd.DataFrame, output: Path) -> None:
 def plot_cluster_profiles(
     stations: pd.DataFrame, features: np.ndarray, output: Path
 ) -> None:
-    # Undo feature scaling only for visualization. Each block is normalized
+    # Recover probability curves for visualization. Each block is normalized
     # independently, so cluster means remain comparable as hourly shares.
     block_weights = np.array([5 / 14, 5 / 14, 1 / 7, 1 / 7])
     sqrt_profiles = features.reshape(-1, 4, 24) / np.sqrt(
@@ -252,7 +251,7 @@ def plot_cluster_profiles(
     for ax in axes[len(clusters) :]:
         ax.axis("off")
     axes[0].legend(fontsize=8, ncol=2)
-    fig.suptitle("Mean normalized hourly signatures by preliminary cluster", y=1.002)
+    fig.suptitle("Mean normalized hourly signatures by cluster", y=1.002)
     fig.supxlabel("Hour of day")
     fig.supylabel("Within-curve trip share")
     fig.tight_layout()
@@ -296,7 +295,7 @@ def diagnostics(
         "cluster_size_min": int(stations.groupby("cluster").size().min()),
         "cluster_size_median": float(stations.groupby("cluster").size().median()),
         "cluster_size_max": int(stations.groupby("cluster").size().max()),
-        "note": "Exploratory baseline; K and q are user-set, not optimized.",
+        "configuration": "Default run uses K=12 and q=7; both are command-line parameters.",
     }
 
 

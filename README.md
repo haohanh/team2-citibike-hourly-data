@@ -1,11 +1,9 @@
-# Team 2 Citi Bike Hourly Data Preparation
+# Team 2 Citi Bike Mobility Clustering
 
-This repository contains the current data-preparation checkpoint for the Team 2
-visualization and machine-learning project. The repository first converts Citi
-Bike trip-history records from 2023 through 2025 into consistent station-level
-hourly arrival and departure counts. It now also includes a deliberately
-lightweight preliminary clustering baseline using Hellinger distance and a
-geographic nearest-neighbor graph.
+This repository contains the Team 2 data and analysis workflow. It converts
+Citi Bike trip-history records from 2023 through 2025 into consistent
+station-level hourly arrival and departure counts, then classifies stations
+using Hellinger distance and a geographic nearest-neighbor graph.
 
 ## Included data
 
@@ -19,8 +17,8 @@ The three files cover:
 - 2024
 - 2025
 
-These are analysis-ready hourly aggregates. The original trip-level CSV files
-are not duplicated because of their substantially larger size.
+These are analysis-ready hourly aggregates. Citi Bike's source releases provide
+the corresponding trip-level CSV files.
 
 ## Repository structure
 
@@ -28,7 +26,7 @@ are not duplicated because of their substantially larger size.
 team2/
 ├── data/hourly/                 # 2023–2025 hourly Parquet files
 ├── data/stations/               # Station coordinates used by the graph
-├── docs/                        # data dictionary and processing boundary
+├── docs/                        # data dictionary and method documentation
 ├── outputs/hourly_data_audit.csv
 ├── outputs/preliminary_clustering/
 ├── scripts/                     # aggregation, audit, and repository checks
@@ -63,13 +61,13 @@ The audit writes `outputs/hourly_data_audit.csv`. It reports row count,
 distinct stations, date coverage, total arrivals/departures, and missing-value
 counts.
 
-### Run the preliminary clustering
+### Run the clustering analysis
 
 ```bash
 python scripts/run_preliminary_clustering.py
 ```
 
-The default exploratory run uses 12 clusters and seven geographic neighbors.
+The default run uses 12 clusters and seven geographic neighbors.
 It creates station assignments, graph diagnostics, a cluster summary, and two
 figures under `outputs/preliminary_clustering/`. See
 `docs/PRELIMINARY_CLUSTERING.md` for the exact Hellinger weighting and graph
@@ -93,18 +91,16 @@ python -m pip install -r requirements.txt
 ```
 
 See `docs/DATA_DICTIONARY.md` for field definitions and
-`docs/PROCESSING_NOTES.md` for the current preprocessing boundary.
+`docs/PROCESSING_NOTES.md` for the processing workflow.
 
 ## Data source
 
 Trip records come from Citi Bike's public system-data releases:
 https://citibikenyc.com/system-data.
 
-## Current project boundary
+## Analysis configuration
 
-The clustering is a preliminary descriptive baseline. Its `K=12` and `q=7`
-settings are user-specified and are not presented as an optimized or uniquely
-correct regionalization. Formal K selection, sensitivity analysis, causal
-interpretation, and the main research community solution remain outside this
-course checkpoint.
+The included clustering uses `K=12`, `q=7`, and random seed 42. Both `K` and
+`q` are command-line parameters, making the workflow ready for resolution and
+neighbor-graph sensitivity comparisons.
 

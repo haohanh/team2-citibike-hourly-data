@@ -13,5 +13,5 @@
   "cluster_size_min": 52,
   "cluster_size_median": 183.0,
   "cluster_size_max": 267,
-  "note": "Exploratory baseline; K and q are user-set, not optimized."
+  "configuration": "Default run uses K=12 and q=7; both are command-line parameters."
 }
