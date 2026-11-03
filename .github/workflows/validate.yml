@@ -26,3 +26,6 @@ jobs:
       - name: Rebuild audit table
         run: python scripts/audit_hourly_data.py
 
+      - name: Reproduce preliminary clustering
+        run: python scripts/run_preliminary_clustering.py
+

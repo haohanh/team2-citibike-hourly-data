@@ -1,0 +1,17 @@
+{
+  "analysis_period": "2023-2025",
+  "stations": 2098,
+  "clusters": 12,
+  "geographic_neighbors_q": 7,
+  "random_state": 42,
+  "graph_edges": 8434,
+  "graph_connected_components": 2,
+  "functional_silhouette": -0.04667044402062039,
+  "edge_cut_weight_share": 0.03089766271918909,
+  "mean_within_cluster_edge_h2": 0.016362450342861955,
+  "mean_between_cluster_edge_h2": 0.020749055975183762,
+  "cluster_size_min": 52,
+  "cluster_size_median": 183.0,
+  "cluster_size_max": 267,
+  "note": "Exploratory baseline; K and q are user-set, not optimized."
+}

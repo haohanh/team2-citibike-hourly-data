@@ -1,13 +1,11 @@
 # Team 2 Citi Bike Hourly Data Preparation
 
 This repository contains the current data-preparation checkpoint for the Team 2
-visualization and machine-learning project. At this stage, the project scope is
-limited to converting Citi Bike trip-history records from 2023 through 2025
-into consistent station-level hourly arrival and departure counts.
-
-No station filtering, temporal-profile normalization, Hellinger-distance
-calculation, graph construction, clustering, K selection, or community
-assignment is included in this checkpoint.
+visualization and machine-learning project. The repository first converts Citi
+Bike trip-history records from 2023 through 2025 into consistent station-level
+hourly arrival and departure counts. It now also includes a deliberately
+lightweight preliminary clustering baseline using Hellinger distance and a
+geographic nearest-neighbor graph.
 
 ## Included data
 
@@ -29,8 +27,10 @@ are not duplicated because of their substantially larger size.
 ```text
 team2/
 ├── data/hourly/                 # 2023–2025 hourly Parquet files
+├── data/stations/               # Station coordinates used by the graph
 ├── docs/                        # data dictionary and processing boundary
 ├── outputs/hourly_data_audit.csv
+├── outputs/preliminary_clustering/
 ├── scripts/                     # aggregation, audit, and repository checks
 ├── .github/workflows/validate.yml
 ├── requirements.txt
@@ -61,7 +61,19 @@ python scripts/audit_hourly_data.py
 
 The audit writes `outputs/hourly_data_audit.csv`. It reports row count,
 distinct stations, date coverage, total arrivals/departures, and missing-value
-counts. It does not perform modeling or clustering.
+counts.
+
+### Run the preliminary clustering
+
+```bash
+python scripts/run_preliminary_clustering.py
+```
+
+The default exploratory run uses 12 clusters and seven geographic neighbors.
+It creates station assignments, graph diagnostics, a cluster summary, and two
+figures under `outputs/preliminary_clustering/`. See
+`docs/PRELIMINARY_CLUSTERING.md` for the exact Hellinger weighting and graph
+construction.
 
 ### Validate the repository
 
@@ -90,7 +102,9 @@ https://citibikenyc.com/system-data.
 
 ## Current project boundary
 
-This submission represents an hourly-data preparation milestone. It does not
-claim that station filtering, signature construction, clustering, K selection,
-or mobility-community evaluation has been completed in this repository.
+The clustering is a preliminary descriptive baseline. Its `K=12` and `q=7`
+settings are user-specified and are not presented as an optimized or uniquely
+correct regionalization. Formal K selection, sensitivity analysis, causal
+interpretation, and the main research community solution remain outside this
+course checkpoint.
 

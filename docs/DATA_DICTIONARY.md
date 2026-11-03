@@ -24,3 +24,25 @@ The current files do not contain:
 - cluster or community labels;
 - K-selection or validation results.
 
+## Coordinate reference
+
+`data/stations/station_coordinates_2023_2025.csv` contains the coordinate-only
+reference used by the preliminary graph analysis:
+
+| Field | Type | Definition |
+|---|---|---|
+| `station` | string | Harmonized station name used to join hourly records |
+| `lat` | float | Station latitude in WGS84 |
+| `lng` | float | Station longitude in WGS84 |
+
+The file contains no prior cluster or community label.
+
+## Preliminary clustering outputs
+
+`outputs/preliminary_clustering/preliminary_station_clusters.csv` adds the
+exploratory `cluster` label, pooled `total_trips`, and
+`weekday_trip_share` to the coordinate reference. The neighboring-edge file
+reports geographic distance, squared Hellinger distance, and functional
+affinity for each undirected local edge. These are derived outputs rather than
+additional raw observations.
+
