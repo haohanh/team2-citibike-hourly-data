@@ -38,7 +38,8 @@ the hourly observations.
 `outputs/preliminary_clustering/preliminary_station_clusters.csv` adds the
 `cluster` label, pooled `total_trips`, and
 `weekday_trip_share` to the coordinate reference. The neighboring-edge file
-reports geographic distance, squared Hellinger distance, and functional
-affinity for each undirected local edge. All fields are derived from the hourly
-observations and coordinate reference.
+reports geographic distance, mean daily squared Hellinger distance, the
+`sqrt(2D)` temporal distance, endpoint-specific local scales, and functional
+affinity for each undirected admissible edge. All fields are derived from the
+hourly observations and coordinate reference.
 

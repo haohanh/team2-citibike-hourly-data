@@ -13,7 +13,8 @@ The hourly processing script performs the following operations:
 
 The hourly preparation script retains station names as the analysis key. The
 clustering script intersects those names with a harmonized coordinate
-reference, normalizes pooled hourly curves, and estimates the graph partition.
+reference, normalizes each station-day-direction curve before averaging daily
+Hellinger distances, and estimates the graph partition.
 
 The raw records come from Citi Bike's public 2023–2025 trip-history releases.
 The repository stores the hourly aggregates to keep the course submission
