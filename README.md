@@ -51,10 +51,15 @@ Then visit `http://localhost:8000/interactive/`.
 The explorer contains 119 precomputed daily-Hellinger partitions of the same
 2,098 stations: K=23–29 for pooled 2023–2025, twelve calendar-month pools, and
 four seasonal pools. It links synchronized maps, a fixed spectral projection,
-station-overlap selection, and normalized activity curves. CB/NTA reference
+linked station selection, and normalized activity curves. CB/NTA reference
 layers and reassignment highlighting are available. D3, Leaflet, and analytical
 data are bundled; online basemaps require an internet connection. See
 [`interactive/README.md`](interactive/README.md) for controls and provenance.
+
+Fixed-K=26 q sensitivity (q=4–12) adds independent geographic-neighbor selectors
+to the pooled maps and a chart of ARI agreement with q=7.
+These results are imported from the existing
+research analysis and checked against the same station universe and q=7 labels.
 
 The explorer's K=23–29 results are separate from the K=12 preliminary example
 below.
