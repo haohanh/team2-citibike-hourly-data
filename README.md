@@ -27,6 +27,7 @@ team2/
 ├── data/hourly/                 # 2023–2025 hourly Parquet files
 ├── data/stations/               # Station coordinates used by the graph
 ├── docs/                        # data dictionary and method documentation
+├── interactive/                 # Linked maps, embedding, signatures, K comparisons
 ├── outputs/hourly_data_audit.csv
 ├── outputs/preliminary_clustering/
 ├── scripts/                     # aggregation, audit, and repository checks
@@ -34,6 +35,29 @@ team2/
 ├── requirements.txt
 └── README.md
 ```
+
+## Interactive mobility community explorer
+
+Open [`interactive/index.html`](interactive/index.html) in a browser after
+cloning or downloading the repository. Alternatively, run from the repository
+root:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000/interactive/`.
+
+The explorer contains 119 precomputed daily-Hellinger partitions of the same
+2,098 stations: K=23–29 for pooled 2023–2025, twelve calendar-month pools, and
+four seasonal pools. It links synchronized maps, a fixed spectral projection,
+station-overlap selection, and normalized activity curves. CB/NTA reference
+layers and reassignment highlighting are available. D3, Leaflet, and analytical
+data are bundled; online basemaps require an internet connection. See
+[`interactive/README.md`](interactive/README.md) for controls and provenance.
+
+The explorer's K=23–29 results are separate from the K=12 preliminary example
+below.
 
 ## Scripts
 
