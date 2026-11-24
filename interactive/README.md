@@ -5,7 +5,7 @@ from the repository root and visit `http://localhost:8000/interactive/`.
 
 ## Controls
 
-- Choose K=23–29 and the observation period independently for maps A and B.
+- Choose K=23–29 and the observation period in each map's own title bar.
 - Both maps share their geographic center and zoom.
 - Enable reassignment highlighting to outline changed stations in orange.
 - Select a station or community on either map, brush the spectral embedding,
@@ -13,6 +13,9 @@ from the repository root and visit `http://localhost:8000/interactive/`.
 - Choose a case to inspect the largest connected changed-station patch for an
   adjacent K comparison.
 - Toggle Community Districts or NTA 2020 for geographic context.
+- Community envelope boundaries are shown by default. Toggle `Community
+  boundaries` to compare outlines with station points alone. Clicking an area
+  selects its stations across the linked views.
 - Switch between linked views, standalone maps, and aggregate metrics.
 
 The activity chart follows period A. Colors in B are matched to A by maximum
@@ -45,6 +48,11 @@ comparisons were newly computed for the course final project.
 - `boundaries.js`: project copies of NYC Department of City Planning NTA 2020
   and 59 ordinary Community District polygons. The original CD download vintage
   is not recorded.
+- `community_boundaries.js`: precomputed station-supported outlines for all
+  119 partitions. These use the main research map's alpha-hull construction
+  with 25 m display padding, Voronoi ownership to resolve overlaps, and its
+  small-interior-enclave display cleanup. Display geometry does not change
+  the existing station labels or model results.
 - `vendor/`: D3, Leaflet, and their license notices.
 
 The original hourly data remain in `../data/hourly/`. Full course final-project
