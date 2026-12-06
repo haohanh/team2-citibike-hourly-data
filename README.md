@@ -27,10 +27,11 @@ team2/
 ├── data/hourly/                 # 2023–2025 hourly Parquet files
 ├── data/stations/               # Station coordinates used by the graph
 ├── docs/                        # data dictionary and method documentation
-├── interactive/                 # Linked maps, embedding, signatures, K comparisons
+├── interactive/                 # Linked maps, PCA/t-SNE, profiles, sensitivity
 ├── outputs/hourly_data_audit.csv
 ├── outputs/preliminary_clustering/
-├── scripts/                     # aggregation, audit, and repository checks
+├── outputs/embedding_evaluation/ # Scores, summaries, plots, and provenance
+├── scripts/                     # Processing, clustering, embedding, and evaluation
 ├── .github/workflows/validate.yml
 ├── requirements.txt
 └── README.md
@@ -50,8 +51,11 @@ Then visit `http://localhost:8000/interactive/`.
 
 The explorer contains 119 precomputed daily-Hellinger partitions of the same
 2,098 stations: K=23–29 for pooled 2023–2025, twelve calendar-month pools, and
-four seasonal pools. It links synchronized maps, a fixed spectral projection,
-linked station selection, and normalized activity curves. CB/NTA reference
+four seasonal pools. It links synchronized maps, two PCA/t-SNE spectral
+projections, station/community selection, and normalized activity curves.
+Each embedding uses its view’s K spectral dimensions; t-SNE is the default.
+Projection layouts use the pooled q=7 graph; period/q changes affect colors
+only. Community District/NTA reference
 layers and reassignment highlighting are available. D3, Leaflet, and analytical
 data are bundled; online basemaps require an internet connection. See
 [`interactive/README.md`](interactive/README.md) for controls and provenance.
@@ -60,6 +64,10 @@ Fixed-K=26 q sensitivity (q=4–12) adds independent geographic-neighbor selecto
 to the pooled maps and a chart of ARI agreement with q=7.
 These results are imported from the existing
 research analysis and checked against the same station universe and q=7 labels.
+
+The header buttons independently show or hide maps, embeddings, and
+sensitivity plots. Information icons explain each major section on hover,
+focus, or click. Shift-click adds or removes stations or communities.
 
 The explorer's K=23–29 results are separate from the K=12 preliminary example
 below.
@@ -102,6 +110,39 @@ figures under `outputs/preliminary_clustering/`. See
 `docs/PRELIMINARY_CLUSTERING.md` for the exact Hellinger weighting and graph
 construction.
 
+### Generate spectral projections
+
+```bash
+python scripts/build_tsne_embedding.py
+```
+
+Reconstructs the pooled q=7 graph's shared 29D spectral representation and
+exports 2D PCA/t-SNE layouts for K=23–29 to `interactive/embedding_tsne.js`.
+The script checks the reference PCA before generating layouts. t-SNE uses
+perplexity 30, seed 42, PCA initialization, automatic learning rate, and
+2,000 iterations. It does not change community assignments.
+
+### Evaluate neighborhood preservation
+
+```bash
+python scripts/evaluate_embeddings.py
+```
+
+Scores the saved projections against their corresponding K-dimensional
+spectral inputs using Euclidean distance. The primary evaluation uses
+`n_neighbors=7`; 5, 10, and 30 are sensitivity settings. Evaluation neighbors
+are determined in spectral/projected space, independently of geographic q=7.
+
+Results in [`outputs/embedding_evaluation/`](outputs/embedding_evaluation/)
+include per-K scores, mean/std/min/max summaries, comparison plots, and
+validation/provenance metadata. Across K=23–29, mean trustworthiness/continuity
+at seven neighbors are 0.803019/0.979879 for PCA and 0.999770/0.998808 for t-SNE.
+These support t-SNE for local neighborhood inspection, without establishing
+faithful global geometry or clustering validity. See the
+[evaluation notes](outputs/embedding_evaluation/README.md) for limitations
+and AI-assistance disclosure. Saved projections and evaluations used
+scikit-learn 1.9.1; `requirements.txt` currently pins 1.5.2.
+
 ### Validate the repository
 
 ```bash
@@ -129,7 +170,9 @@ https://citibikenyc.com/system-data.
 
 ## Analysis configuration
 
-The included clustering uses `K=12`, `q=7`, and random seed 42. Both `K` and
-`q` are command-line parameters, making the workflow ready for resolution and
-neighbor-graph sensitivity comparisons.
+The preliminary clustering script defaults to `K=12`, `q=7`, and seed 42;
+`K` and `q` are command-line parameters. The interactive explorer instead uses
+precomputed K=23–29 partitions, with pooled K=26 q=4–12 sensitivity results.
+Its PCA/t-SNE layouts and neighborhood evaluations are separate from this
+preliminary K=12 example.
 

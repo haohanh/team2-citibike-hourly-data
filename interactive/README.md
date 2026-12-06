@@ -15,8 +15,9 @@ from the repository root and visit `http://localhost:8000/interactive/`.
   across views. Station details list the name and both community assignments.
 - The activity-chart heading identifies the selected community and whether the
   selection came from View A or View B. Station-only selections are marked.
-- Zoom the shared spectral embedding with the mouse wheel or +/− buttons;
-  drag to pan. Expand opens a large view; Reset restores the embedding zoom;
+- Use the shared PCA/t-SNE buttons beside Spectral embeddings to choose the
+  projection for both views. Each plot follows its view’s K and has independent
+  wheel/button zoom, pan, and Reset controls. Expand enlarges both plots;
   Escape closes the expanded view.
 - Clear selection also restores the full-system map extent and embedding zoom.
 - Toggle Community Districts or NTA 2020 for geographic context.
@@ -25,7 +26,10 @@ from the repository root and visit `http://localhost:8000/interactive/`.
   selects its stations across the linked views in Community mode. Areas and
   stations share one canvas so area interiors remain clickable between stations.
   Reference outlines provide non-interactive context without blocking selection.
-- Switch between linked views, standalone maps, and temporal metrics.
+- Use Maps, Embeddings, and Sensitivity plots beside the dashboard title to
+  independently show or hide those views. Map headers remain available.
+- Hover, focus, or click a section’s ⓘ icon for a concise explanation. Click
+  outside or press Escape to dismiss it.
 - Temporal reproducibility plots mean monthly and seasonal ARI against K.
 - Hover over a temporal ARI point to see its value. Click to pin the value and
   set the right map's K; click the same point again or the tooltip's × to unpin.
@@ -43,7 +47,8 @@ station overlap with a one-to-one Hungarian assignment. Added communities
 contribute to reassignment highlighting. The embedding is a fixed pooled
 29-dimensional spectral embedding. The projection buttons select PCA
 (variance retained depends on K) or t-SNE (perplexity 30, seed 42,
-PCA initialization, automatic learning rate, 2,000 iterations). Two embedding plots follow View A and View B's respective K values. A shared
+PCA initialization, automatic learning rate, 2,000 iterations). Two embedding
+plots follow View A and View B's respective K values. A shared
 projection button group selects PCA or t-SNE (default) for both. Each uses the
 first K spectral coordinates and has independent zoom/reset controls. All
 layouts use the pooled q=7 graph. Period/q changes affect colors only.
@@ -63,8 +68,10 @@ inter-group gaps and group sizes do not quantify differences.
 The t-SNE export reconstructs the 29D normalized-Laplacian embedding from the
 saved pooled q=7 affinity edges, retaining the first eigenvector
 (`drop_first=False`). Its PCA variance and coordinates reproduce the existing
-PCA display (up to eigenvector sign). The first K columns of this reference embedding are used for each t-SNE
-layout. No additional feature standardization is applied before t-SNE. The manuscript evaluates K=23–29 but does not specify
+PCA display (up to eigenvector sign). The first K columns of this reference
+embedding are used for each PCA/t-SNE layout. No additional feature
+standardization is applied before t-SNE. The manuscript evaluates K=23–29
+but does not specify
 29 display dimensions; the original reason for that display choice remains
 undocumented. The t-SNE layout does not alter cluster assignments.
 
@@ -72,6 +79,26 @@ Regenerate with `python scripts/build_tsne_embedding.py`. The export records
 station order, graph SHA-256, scikit-learn version, settings, and final KL
 divergence. This generation was AI-assisted; review the script when using
 these outputs in submitted work.
+
+## Projection evaluation
+
+Run `python scripts/evaluate_embeddings.py` from the repository root to score
+saved PCA/t-SNE coordinates against the corresponding K-dimensional spectral
+inputs. Trustworthiness penalizes introduced neighbors; continuity penalizes
+lost original neighbors. Both use Euclidean distances and higher is better.
+
+The primary setting is `n_neighbors=7`, chosen for a local scale comparable to
+geographic q=7. Evaluation neighbors are determined in spectral/projected
+spaces, not by geographic distance. Sensitivity settings are 5, 10, and 30.
+At seven neighbors, mean trustworthiness/continuity across K=23–29 are
+0.803019/0.979879 for PCA and 0.999770/0.998808 for t-SNE. These measure local
+preservation, not inter-group distances, group sizes, or clustering validity.
+
+[Scores, summaries, plots, and validation details](../outputs/embedding_evaluation/README.md)
+are provided separately; no projection-quality charts are added to the dashboard.
+Saved projections and evaluations used scikit-learn 1.9.1, while the repository
+requirements currently pin 1.5.2. The generation and evaluation code was
+AI-assisted; retain attribution in submitted work.
 
 ## Included results
 
