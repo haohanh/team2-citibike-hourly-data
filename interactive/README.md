@@ -41,9 +41,37 @@ from the repository root and visit `http://localhost:8000/interactive/`.
 The activity chart follows period A. Colors in B are matched to A by maximum
 station overlap with a one-to-one Hungarian assignment. Added communities
 contribute to reassignment highlighting. The embedding is a fixed pooled
-29-dimensional spectral embedding projected to two dimensions with PCA; its
-displayed components explain 7.68% of spectral-coordinate variance. The
-embedding stays fixed at the pooled q=7 reference during q comparisons.
+29-dimensional spectral embedding. The projection buttons select PCA
+(variance retained depends on K) or t-SNE (perplexity 30, seed 42,
+PCA initialization, automatic learning rate, 2,000 iterations). Two embedding plots follow View A and View B's respective K values. A shared
+projection button group selects PCA or t-SNE (default) for both. Each uses the
+first K spectral coordinates and has independent zoom/reset controls. All
+layouts use the pooled q=7 graph. Period/q changes affect colors only.
+View B uses the same membership-aligned colors as Map B. Layout movement or
+gaps between independently optimized plots do not measure reassignment.
+
+A normal click selects one station or community according to Inspect mode.
+Shift-click toggles an individual station in Station mode; in Community mode
+it removes a community if all its stations are selected, otherwise adds all
+its stations. This works on map markers, community outlines, and embedding
+dots. Selections can span views and preserve station identities when K changes.
+The activity chart averages the selected stations together; it does not draw
+separate curves per selected community. Clear selection restores all stations.
+Both axes use equal screen units. t-SNE emphasizes local neighborhoods;
+inter-group gaps and group sizes do not quantify differences.
+
+The t-SNE export reconstructs the 29D normalized-Laplacian embedding from the
+saved pooled q=7 affinity edges, retaining the first eigenvector
+(`drop_first=False`). Its PCA variance and coordinates reproduce the existing
+PCA display (up to eigenvector sign). The first K columns of this reference embedding are used for each t-SNE
+layout. No additional feature standardization is applied before t-SNE. The manuscript evaluates K=23–29 but does not specify
+29 display dimensions; the original reason for that display choice remains
+undocumented. The t-SNE layout does not alter cluster assignments.
+
+Regenerate with `python scripts/build_tsne_embedding.py`. The export records
+station order, graph SHA-256, scikit-learn version, settings, and final KL
+divergence. This generation was AI-assisted; review the script when using
+these outputs in submitted work.
 
 ## Included results
 
@@ -74,6 +102,7 @@ only the ARI agreement curve for q sensitivity.
 - `index.html`, `app.js`: interface and interaction logic.
 - `data.js`: station locations, assignments, display profiles, embedding,
   temporal metrics, adjacent-K cases, and research validation summaries.
+- `embedding_tsne.js`: precomputed t-SNE coordinates and provenance.
 - `boundaries.js`: project copies of NYC Department of City Planning NTA 2020
   and 59 ordinary Community District polygons. The original CD download vintage
   is not recorded.
@@ -95,3 +124,8 @@ separately in the local `3001/Project/Team2_Final_Project` package.
 Basemaps use public Esri Light Gray and OpenStreetMap endpoints. Analytical
 data and JavaScript libraries load locally; only basemap tiles require network
 access. Basemap attribution is displayed on each map.
+
+View visibility buttons independently toggle maps, embeddings, and sensitivity
+plots. Map headers remain available for K/period controls when maps are hidden.
+Selected embedding dots are larger and unselected dots dim; dark outlines are
+removed. Orange outlines still mark reassignments when enabled.

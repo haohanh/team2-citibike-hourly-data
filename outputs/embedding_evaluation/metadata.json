@@ -1,0 +1,204 @@
+{
+  "stations": 2098,
+  "excluded_stations": 0,
+  "station_order_matches": true,
+  "pca_distances_match": true,
+  "metric": "euclidean",
+  "primary_n_neighbors": 7,
+  "evaluation_n_neighbors": [
+    5,
+    7,
+    10,
+    30
+  ],
+  "summary_std_ddof": 1,
+  "graph_sha256": "cb89b044ab71f7e2f0e67b278cca562e18837881a88c6a8186524cea01c164d8",
+  "projection_sha256": "4ff4fecfb836fc48245cd8fa31e34de28ebbf2d5e3f51982084abe8197eaacc6",
+  "projection_metadata": {
+    "period": "2023-2025 pooled",
+    "q": 7,
+    "spectral_dimensions": "K",
+    "drop_first": false,
+    "seed": 42,
+    "perplexity": 30,
+    "init": "pca",
+    "learning_rate": "auto",
+    "max_iter": 2000,
+    "metric": "euclidean",
+    "method": "barnes_hut",
+    "sklearn_version": "1.9.1",
+    "graph_sha256": "cb89b044ab71f7e2f0e67b278cca562e18837881a88c6a8186524cea01c164d8",
+    "pca_source_match": true
+  },
+  "sklearn_version": "1.9.1",
+  "identity_checks": [
+    {
+      "K": 23,
+      "n_neighbors": 5,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 23,
+      "n_neighbors": 7,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 23,
+      "n_neighbors": 10,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 23,
+      "n_neighbors": 30,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 24,
+      "n_neighbors": 5,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 24,
+      "n_neighbors": 7,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 24,
+      "n_neighbors": 10,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 24,
+      "n_neighbors": 30,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 25,
+      "n_neighbors": 5,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 25,
+      "n_neighbors": 7,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 25,
+      "n_neighbors": 10,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 25,
+      "n_neighbors": 30,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 26,
+      "n_neighbors": 5,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 26,
+      "n_neighbors": 7,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 26,
+      "n_neighbors": 10,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 26,
+      "n_neighbors": 30,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 27,
+      "n_neighbors": 5,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 27,
+      "n_neighbors": 7,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 27,
+      "n_neighbors": 10,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 27,
+      "n_neighbors": 30,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 28,
+      "n_neighbors": 5,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 28,
+      "n_neighbors": 7,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 28,
+      "n_neighbors": 10,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 28,
+      "n_neighbors": 30,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 29,
+      "n_neighbors": 5,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 29,
+      "n_neighbors": 7,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 29,
+      "n_neighbors": 10,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    },
+    {
+      "K": 29,
+      "n_neighbors": 30,
+      "trustworthiness": 1.0,
+      "continuity": 1.0
+    }
+  ]
+}
