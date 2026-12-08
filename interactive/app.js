@@ -83,8 +83,9 @@ function refreshMarkers(v){
  });
 }
 function refreshSelection(){for(let v=0;v<2;v++)refreshMarkers(v);
- const detail=$('detail');detail.replaceChildren();detail.hidden=state.focus===null;if(state.focus===null&&state.selected.size){detail.hidden=false;detail.textContent=`Selected stations: ${state.selected.size}`} 
- if(state.focus!==null){const i=state.focus;[['Selected stations:',state.selected.size],['Last selected station:',D.stations[i].station],['Community on the left:',`C${state.labelsA[i]}`],['Community on the right:',`C${state.labelsB[i]}`]].forEach(([label,value])=>{const row=document.createElement('div');row.className='station-detail-row';const name=document.createElement('strong');name.textContent=label+' ';row.append(name,document.createTextNode(value));detail.append(row)})}
+ ['A','B'].forEach(side=>{$('mapSelection'+side).textContent=`Selected stations: ${state.selected.size}`});
+ const detail=$('detail');detail.replaceChildren();detail.hidden=state.focus===null;
+ if(state.focus!==null){const i=state.focus;[['Last selected station:',D.stations[i].station],['Community on the left:',`C${state.labelsA[i]}`],['Community on the right:',`C${state.labelsB[i]}`]].forEach(([label,value])=>{const row=document.createElement('div');row.className='station-detail-row';const name=document.createElement('strong');name.textContent=label+' ';row.append(name,document.createTextNode(value));detail.append(row)})}
  communityLayers.forEach((layer,v)=>{if(layer)layer.setStyle(f=>communityStyle(f,v))});highlightEmbedding();drawProfiles();}
 const tsneData=window.PROJECT_TSNE;
 const tsneReady=tsneData?.stations.length===D.stations.length&&tsneData.stations.every((name,i)=>name===D.stations[i].station)&&D.k_values.every(k=>tsneData.layouts?.[k]?.coordinates.length===D.stations.length);
@@ -215,6 +216,44 @@ for(let v=0;v<2;v++){
  $('embeddingZoomOut'+suffix).onclick=()=>d3.select('#embedding'+suffix).transition().duration(160).call(embeddingZoom[v].scaleBy,1/1.5);
  $('embeddingReset'+suffix).onclick=()=>d3.select('#embedding'+suffix).transition().duration(160).call(embeddingZoom[v].transform,d3.zoomIdentity);
 }
+const mapHandles=document.querySelectorAll('.map-resize'),mapGrid=document.querySelector('main');
+function setMapHeight(height){
+ const value=Math.max(260,Math.round(height));
+ maps.forEach(map=>{map.getContainer().style.height=value+'px'});
+ mapHandles.forEach(handle=>handle.setAttribute('aria-valuenow',value));
+}
+function mapColumnWidth(){return $('mapA').closest('.mapPanel').getBoundingClientRect().width}
+function setMapWidth(width){
+ if(matchMedia('(max-width:700px)').matches)return;
+ const style=getComputedStyle(mapGrid),available=mapGrid.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-parseFloat(style.columnGap);
+ const minimum=Math.min(280,available/2),left=Math.max(minimum,Math.min(available-minimum,width));
+ mapGrid.style.setProperty('--map-columns',`${left}px minmax(0,1fr)`);
+}
+mapHandles.forEach(handle=>{
+ const node=$(handle.dataset.map);let drag=null;
+ handle.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  e.preventDefault();handle.focus();drag={id:e.pointerId,x:e.clientX,y:e.clientY,height:node.clientHeight,width:mapColumnWidth()};handle.setPointerCapture(e.pointerId);
+ });
+ handle.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  setMapHeight(drag.height+e.clientY-drag.y);setMapWidth(drag.width+e.clientX-drag.x);
+ });
+ handle.addEventListener('lostpointercapture',()=>{drag=null});
+ handle.addEventListener('pointerup',e=>{if(handle.hasPointerCapture(e.pointerId))handle.releasePointerCapture(e.pointerId)});
+ handle.addEventListener('pointercancel',()=>{drag=null});
+ handle.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setMapHeight(node.clientHeight+(e.key==='ArrowUp'?-20:20))}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setMapWidth(mapColumnWidth()+(e.key==='ArrowLeft'?-20:20))}
+ });
+});
+window.addEventListener('resize',()=>{if(expandedMap===null)setMapWidth(mapColumnWidth())});
+const mapResizeObserver=new ResizeObserver(()=>{
+ const previousSync=sync;sync=true;
+ maps.forEach((map,v)=>{if(map.getContainer().clientHeight){map.invalidateSize({animate:false});refreshMarkers(v)}});
+ sync=previousSync;
+});
+maps.forEach(map=>mapResizeObserver.observe(map.getContainer()));
 let expandedMap=null;
 function toggleMapExpand(v){
  const expanding=expandedMap!==v,center=maps[v].getCenter(),zoom=maps[v].getZoom();
@@ -250,7 +289,7 @@ const sectionInfo=[
  ['#titleB','Geographic map, View B','Each point represents a Citi Bike station; colors indicate mobility communities. Colors are matched to View A by station overlap. Compare boundaries and selected stations across configurations.'],
  ['#embeddingPanel>.embedding-head>h2','Spectral embeddings','Each point is a station projected from K-dimensional spectral space into two dimensions. Nearby points tend to have similar spectral representations, but group gaps are not quantitative distances. Select stations to locate them on both maps. Layouts use pooled q=7 data; period and q changes affect colors only.'],
  ['#profileHeading','Daily normalized activity','The four curves show normalized hourly departures and arrivals on weekdays and weekends for period A. Selected stations are averaged together; clearing selection restores all stations. Compare curve shapes to explore mobility behavior.'],
- ['.sensitivity-panel>h2','Temporal reproducibility','Month and season curves show mean adjusted Rand index (ARI) across temporal partitions for each K, with q=7. Higher ARI indicates greater agreement; 1 means identical partitions and 0 is chance-level agreement. Click a point to set View B’s K and pin its value.'],
+ ['.sensitivity-panel>h2','Temporal reproducibility','For each K at q=7, Month mean averages the 12 ARI scores comparing monthly clusterings with the pooled 2023–2025 clustering. Season mean averages the four corresponding scores for winter, spring, summer, and fall. Higher ARI indicates greater agreement; 1 means identical partitions and 0 is chance-level agreement. Click a point to set View B’s K and pin its value.'],
  ['#qPanel>h2','q sensitivity','At pooled K=26, adjusted Rand index (ARI) compares each geographic neighbor count q with q=7. Higher values mean greater agreement; 1 means identical partitions and 0 is chance-level agreement. Click a point to compare q=7 in View A with that q in View B.']
 ];
 const infoPopover=document.createElement('div');

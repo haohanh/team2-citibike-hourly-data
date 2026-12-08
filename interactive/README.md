@@ -6,7 +6,13 @@ from the repository root and visit `http://localhost:8000/interactive/`.
 ## Controls
 
 - Choose K=23–29 and the observation period in each map's own title bar.
-- Both maps share their geographic center and zoom.
+- Both maps share their geographic center and zoom. Each map footer shows
+  the shared selected-station count, including zero after clearing selection.
+- Drag either grip near the bottom of the shared map divider: vertical motion
+  changes both map heights, and horizontal motion grows one view while shrinking
+  the other. Diagonal dragging adjusts both together. Focus a grip and use
+  arrow keys for keyboard resizing. On narrow screens, only height changes.
+  The chosen sizes return after leaving expanded mode.
 - Expand in either map header enlarges that map while retaining its K/q/period
   controls and selections. Restore or Escape returns to the dashboard.
 - Station symbols adapt to map zoom and the nearest station's screen distance,
