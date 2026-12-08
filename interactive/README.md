@@ -7,6 +7,8 @@ from the repository root and visit `http://localhost:8000/interactive/`.
 
 - Choose K=23–29 and the observation period in each map's own title bar.
 - Both maps share their geographic center and zoom.
+- Expand in either map header enlarges that map while retaining its K/q/period
+  controls and selections. Restore or Escape returns to the dashboard.
 - Station symbols adapt to map zoom and the nearest station's screen distance,
   reducing overlap while retaining every station at its original coordinates.
   Close-up symbols grow to a 7-pixel radius, with a spacing cap for close pairs.

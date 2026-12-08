@@ -200,6 +200,7 @@ $('showCommunities').addEventListener('change',updateCommunityBoundaries);
 $('boundary').onchange=()=>{maps.forEach((m,i)=>{if(overlays[i])m.removeLayer(overlays[i]);let key=$('boundary').value;if(key!=='none')overlays[i]=L.geoJSON(window.BOUNDARIES[key],{interactive:false,style:{color:key==='cd'?'#182536':'#8a496f',weight:1.5,fillOpacity:0,dashArray:key==='cd'?'6 4':null}}).addTo(m)})};
 [['toggleMaps','hide-maps'],['toggleEmbeddings','hide-embeddings'],['toggleSensitivity','hide-sensitivity']].forEach(([id,cls])=>{
  $(id).onclick=()=>{
+  if(id==='toggleMaps'&&expandedMap!==null)toggleMapExpand(expandedMap);
   if(id==='toggleEmbeddings'&&$('embeddingPanel').classList.contains('is-expanded'))toggleEmbeddingExpand();
   const hidden=document.body.classList.toggle(cls);$(id).setAttribute('aria-pressed',String(!hidden));
   requestAnimationFrame(()=>{maps.forEach(m=>m.invalidateSize());drawEmbedding();drawMetrics();drawProfiles();drawQMetrics()});
@@ -214,6 +215,31 @@ for(let v=0;v<2;v++){
  $('embeddingZoomOut'+suffix).onclick=()=>d3.select('#embedding'+suffix).transition().duration(160).call(embeddingZoom[v].scaleBy,1/1.5);
  $('embeddingReset'+suffix).onclick=()=>d3.select('#embedding'+suffix).transition().duration(160).call(embeddingZoom[v].transform,d3.zoomIdentity);
 }
+let expandedMap=null;
+function toggleMapExpand(v){
+ const expanding=expandedMap!==v,center=maps[v].getCenter(),zoom=maps[v].getZoom();
+ if(expandedMap!==null){
+  const previous=expandedMap,button=$('mapExpand'+(previous?'B':'A'));
+  $('map'+(previous?'B':'A')).closest('.mapPanel').classList.remove('is-expanded');
+  button.textContent='Expand';button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',`Expand map ${previous?'B':'A'}`);
+ }
+ expandedMap=expanding?v:null;document.body.classList.toggle('map-expanded',expanding);
+ if(expanding){
+  if($('embeddingPanel').classList.contains('is-expanded'))toggleEmbeddingExpand();
+  document.body.classList.remove('hide-maps');$('toggleMaps').setAttribute('aria-pressed','true');
+  const button=$('mapExpand'+(v?'B':'A'));
+  $('map'+(v?'B':'A')).closest('.mapPanel').classList.add('is-expanded');
+  button.textContent='Restore';button.setAttribute('aria-expanded','true');button.setAttribute('aria-label',`Restore map ${v?'B':'A'}`);
+ }
+ requestAnimationFrame(()=>{
+  sync=true;
+  maps.forEach((map,i)=>{map.stop();map.invalidateSize({pan:false});map.setView(center,zoom,{animate:false,reset:true});refreshMarkers(i)});
+  sync=false;
+  $('mapExpand'+(v?'B':'A')).focus();
+ });
+}
+['A','B'].forEach((side,v)=>{$('mapExpand'+side).onclick=()=>toggleMapExpand(v)});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&expandedMap!==null)toggleMapExpand(expandedMap)});
 function toggleEmbeddingExpand(){const expanded=$('embeddingPanel').classList.toggle('is-expanded');document.body.classList.toggle('embedding-expanded',expanded);$('embeddingExpand').textContent=expanded?'Restore':'Expand';$('embeddingExpand').setAttribute('aria-expanded',String(expanded));requestAnimationFrame(drawEmbedding)}
 $('embeddingExpand').onclick=toggleEmbeddingExpand;
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('embeddingPanel').classList.contains('is-expanded'))toggleEmbeddingExpand()});
