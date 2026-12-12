@@ -5,6 +5,48 @@ from the repository root and visit `http://localhost:8000/interactive/`.
 
 ## Controls
 
+- A skippable first-visit guide highlights search, selection, overlays, map
+  comparisons, playback, comparison values, embeddings, activity profiles,
+  temporal reproducibility, and q sensitivity in ten steps.
+  Use Back/Next, Finish, Skip tour, or Escape. Guide in the header reopens it.
+  Completion/skipping is stored in this browser's local storage. If storage is
+  unavailable, the guide can appear again on reload. The guide pauses playback
+  and scrolls to targets without changing chart settings or selected stations.
+- The guided tour implementation and wording were AI-assisted.
+
+- Explore groups neighborhood search, Inspect, and Clear selection. Map display
+  groups boundaries, reassignment highlighting, and reference overlays.
+  Inspect's tooltip explains Shift-click selection.
+- Monthly playback is inside View B below its parameter controls. Its info
+  popup explains pooled months and the shared K used during playback.
+
+- Find neighborhood searches NTA 2020 names and station names, ignoring spaces
+  and capitalization (for example, `1Ave`). Results contain only NTAs, with
+  direct neighborhood matches first. Selecting a result outlines the NTA and
+  highlights each view's communities containing stations inside it. Matching
+  uses exported station coordinates and polygon interiors, including holes.
+  Community highlights may extend outside the NTA. Areas without exported
+  stations remain searchable and report zero. Clear selection removes the NTA.
+- The current A–B summary reports ARI and the count/percentage of reassigned
+  stations after the existing one-to-one overlap matching on all 2,098 stations.
+  These describe the displayed comparison, not the temporal-chart averages.
+- Monthly steps update maps and embedding colors without rebuilding embedding
+  layouts or redrawing profiles and metric charts. Playback initializes pooled
+  View A profiles once. The activity heading identifies View A and its period.
+- NTA search, comparison summary, and these interface edits were AI-assisted.
+
+- The introduction and visible embedding explanation describe the linked panels
+  and how to interpret the selected PCA/t-SNE projection.
+- Monthly playback (months pooled across 2023–2025) has Play/Pause and a
+  January–December slider. It sets View A to pooled, View B to the chosen month,
+  both K values to View B’s K, and q=7. Reassigned stations are outlined in orange
+  using the existing overlap-matched colors. Positions and selected station IDs
+  stay fixed across months. Playback advances every 1.8 seconds and stops after
+  December. Manual configuration changes, slider input, or hiding the tab pause
+  playback. Months combine matching calendar months across all three years;
+  playback does not show separate annual fits. The activity chart follows A.
+- The introduction, embedding explanation, and monthly playback were AI-assisted.
+
 - Choose K=23–29 and the observation period in each map's own title bar.
 - Both maps share their geographic center and zoom. Each map footer shows
   the shared selected-station count, including zero after clearing selection.
@@ -18,7 +60,9 @@ from the repository root and visit `http://localhost:8000/interactive/`.
 - Station symbols adapt to map zoom and the nearest station's screen distance,
   reducing overlap while retaining every station at its original coordinates.
   Close-up symbols grow to a 7-pixel radius, with a spacing cap for close pairs.
-- Enable reassignment highlighting to outline changed stations in orange.
+- Enable reassignment highlighting to enlarge changed stations and outline them
+  with thin orange rings. The checkbox includes a matching ring legend.
+  Playback instructions are available from the info control beside the slider.
 - Select a station or community on either map to highlight its observations
   across views. Station details list the name and both community assignments.
 - The activity-chart heading identifies the selected community and whether the

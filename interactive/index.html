@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team 2 · Mobility Community Explorer</title><link rel="stylesheet" href="vendor/leaflet.css">
+<title>Discover Citi Bike’s mobility communities</title><link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef1f7;color:#18243b;font:15px/1.4 system-ui,sans-serif}
 header{height:60px;background:#192a49;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:12px}h1{font-size:22px;margin:0}
@@ -40,26 +40,120 @@ body.map-expanded{overflow:hidden}
 .mapPanel.is-expanded .map-resize,.hide-maps .map-resize{display:none}
 .map-selection{padding:7px 12px;border-top:1px solid #e3e8f0;font-size:13px;color:#536078;flex-shrink:0}
 .hide-maps .map-selection{display:none}
+.intro{padding:12px 18px;background:#fff;border-bottom:1px solid #d9e0ec}
+.intro p{margin:0;max-width:1150px}.intro p+p{margin-top:6px;color:#536078;font-size:14px}
+.playback{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px;background:#f8faff;border-bottom:1px solid #d9e0ec;font-size:13px}
+.playback label{font-weight:600}.playback input{width:180px;accent-color:#296ab1}
+.playback output{min-width:85px;font-weight:600}.playback p{flex-basis:100%;margin:0;color:#536078}
+.embedding-explanation{margin:0;padding:10px 12px;color:#536078;font-size:13px}
+.playback-info{position:relative}.playback-info summary{cursor:pointer;list-style:none;font-size:18px;color:#536078}
+.playback-info summary::-webkit-details-marker{display:none}
+.playback-info #playbackHelp{position:absolute;top:24px;right:0;width:300px;max-width:80vw;padding:12px;background:#fff;border:1px solid #bdcbe0;border-radius:6px;box-shadow:0 3px 12px #18243b26;z-index:1000}
+.playback-note{color:#536078}.reassignment-key{display:inline-block;width:13px;height:13px;border:1px solid #e85d00;border-radius:50%;background:#fff;flex-shrink:0}
+.nta-search{position:relative;display:flex;align-items:center;gap:7px}.nta-search input{padding:5px 7px;width:370px;max-width:65vw}
+.nta-results{position:absolute;top:100%;left:0;width:360px;max-width:90vw;max-height:280px;overflow:auto;background:#fff;border:1px solid #bdcbe0;border-radius:5px;z-index:1200;box-shadow:0 3px 12px #18243b26}
+.nta-results[hidden]{display:none}.nta-results button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:8px 10px;font-size:13px}
+#ntaStatus{font-size:12px;color:#536078}.comparison-summary{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;padding:2px 4px;font-size:13px;color:#536078}.comparison-summary strong{color:#18243b;font-weight:600}
+.toolbar-heading{min-width:78px;font-size:13px;color:#536078}
+.mapPanel .playback{gap:7px 10px;padding:8px 12px;flex-shrink:0}
+.mapPanel .playback input{width:clamp(80px,12vw,180px);min-width:70px;flex:1}
+.mapPanel .playback output{min-width:65px}
+.mapPanel:has(.playback-info[open]){overflow:visible}
+.playback-spacer{height:var(--playback-height,49px);flex-shrink:0;background:#f8faff;border-bottom:1px solid #d9e0ec}
+.hide-maps .playback-spacer,.mapPanel.is-expanded .playback-spacer{display:none}
+@media(max-width:700px){.playback-spacer{display:none}}
+#clear{background:#dce9fa;border-color:#7d9fc9;color:#173f70}
+#clear:hover{background:#c9ddf7}
+.header-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.header-bike{width:44px;height:32px;flex-shrink:0;color:#a9d9f2}
+.header-route{width:115px;height:34px;flex-shrink:0;color:#a9d9f2;opacity:.8}
+@media(max-width:1000px){.header-route{display:none}}
+@media(max-width:700px){.header-brand{gap:8px}.header-bike{width:34px}header h1{font-size:18px}}
+#guideHighlight{position:fixed;z-index:20000;border:2px solid #77c9f2;border-radius:8px;box-shadow:0 0 0 100vmax #13254180;pointer-events:none}
+#guideHighlight[hidden]{display:none}
+#guideDialog{position:fixed;inset:auto;margin:0;width:340px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:18px;border:1px solid #b7cbe1;border-radius:12px;color:#18243b;box-shadow:0 8px 30px #14233b40;font:14px/1.5 system-ui,sans-serif}
+#guideDialog::backdrop{background:transparent}
+#guideDialog h2{font-size:16px;margin:12px 0 6px}#guideDialog p{margin:0 0 18px;color:#536078}
+.guide-top,.guide-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#guideProgress{font-size:12px;color:#536078}#guideSkip{border:0;background:transparent;font-size:12px;padding:2px 4px}
+#guideNext{background:#dce9fa;border-color:#7d9fc9;color:#173f70;min-width:80px}
+#openGuide{background:transparent;color:#fff;border-color:#7890ae}
+#openGuide:hover{background:#304765}
+#guideDialog{border-top:4px solid #77c9f2;background:linear-gradient(145deg,#f0f8ff,#fff 60%)}
+.guide-heading{display:flex;align-items:center;gap:10px;margin:12px 0}
+#guideDialog .guide-heading h2{margin:0}
+#guideIcon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex-shrink:0;border-radius:50%;background:#dceefa;color:#24648c;font-size:26px}
+.guide-track{height:4px;background:#e4edf5;border-radius:3px;margin:0 0 16px;overflow:hidden}
+#guideMeter{height:100%;background:#3299c9;border-radius:3px;transition:width .25s ease}
+@media(prefers-reduced-motion:reduce){#guideMeter{transition:none}}
+#guideText{color:#536078;margin-bottom:18px}
+#guideText ul{margin:0;padding-left:19px}#guideText li+li{margin-top:9px}
+#guideText strong{color:#18243b;font-weight:650}
+#guideDialog #guideText p{margin:12px 0 0}
+.info-popover ul,#playbackHelp ul{margin:0;padding-left:17px}
+.info-popover li+li,#playbackHelp li+li{margin-top:7px}
+.info-popover strong,#playbackHelp strong{color:#18243b;font-weight:650}
+.info-popover{max-height:calc(100dvh - 16px);overflow:auto}
+header{padding-bottom:6px}
+.intro{background:#192a49;color:#d8e5f3;border-bottom:0;padding:0 18px 16px}
+.intro p{max-width:1050px;font-size:14px;line-height:1.6}
+@media(min-width:1000px){.intro-second-sentence{display:block}}
 </style></head><body>
-<header><h1>Mobility Community Explorer</h1>
-<div class="visibility-controls" aria-label="Show or hide views"><button id="toggleMaps" aria-pressed="true">Maps</button><button id="toggleEmbeddings" aria-pressed="true">Embeddings</button><button id="toggleSensitivity" aria-pressed="true">Sensitivity plots</button></div></header>
-<div class="toolbar" aria-label="Map controls">
-<label>Inspect <select id="mode"><option value="community">Community</option><option value="station">Station</option></select></label>
-<span>Shift-click to add/remove</span><button id="clear" title="Clear the selection and restore the full-system view">Clear selection</button>
+<header><div class="header-brand">
+<svg class="header-bike" viewBox="0 0 64 42" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="29" r="10"/><circle cx="51" cy="29" r="10"/><path d="M13 29 25 10 36 29H13l9-15h22l7 15M36 29l8-23h-7M20 10h10"/></g></svg>
+<h1>Discover Citi Bike’s mobility communities</h1>
+<svg class="header-route" viewBox="0 0 115 34" aria-hidden="true" focusable="false"><path d="M6 25C30-5 66 45 109 9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="6" cy="25" r="3" fill="currentColor"/><circle cx="109" cy="9" r="3" fill="currentColor"/></svg>
+</div>
+<div class="visibility-controls" aria-label="Show or hide views"><button id="openGuide">Guide</button><button id="toggleMaps" aria-pressed="true">Maps</button><button id="toggleEmbeddings" aria-pressed="true">Embeddings</button><button id="toggleSensitivity" aria-pressed="true">Sensitivity plots</button></div></header>
+<section class="intro" aria-label="About this explorer">
+<p>Explore Citi Bike mobility communities, groups of nearby stations with similar daily arrival and departure patterns.<span class="intro-second-sentence"> These communities are calculated from bike-use data and may cross administrative district boundaries.</span></p>
+</section>
+<div class="toolbar" aria-label="Explore">
+<strong class="toolbar-heading">Explore</strong>
+<div class="nta-search"><label for="ntaSearch">Find neighborhood</label>
+<input id="ntaSearch" type="search" placeholder="Neighborhood name or street (e.g. Midtown, 1 Ave)" autocomplete="off" aria-controls="ntaResults" aria-describedby="ntaStatus">
+<div id="ntaResults" class="nta-results" hidden></div></div>
+<label title="Shift-click to add/remove stations or communities">Inspect <select id="mode" title="Shift-click to add/remove stations or communities"><option value="community">Community</option><option value="station">Station</option></select></label>
+<button id="clear" title="Clear the selection and restore the full-system view">Clear selection</button>
+<span id="ntaStatus" role="status"></span>
+</div>
+<div class="toolbar" aria-label="Map display">
+<strong class="toolbar-heading">Map display</strong>
 <label><input type="checkbox" id="showCommunities" checked> Community boundaries</label>
-<label><input type="checkbox" id="changes"> Highlight reassigned stations</label>
+<label><input type="checkbox" id="changes"> <span class="reassignment-key" aria-hidden="true"></span> Highlight reassigned stations</label>
 <label>Reference <select id="boundary"><option value="none">None</option><option value="cd">Community Districts</option><option value="nta">NTA 2020</option></select></label>
 
 </div>
+
+
 <main>
-<section class="panel mapPanel"><div class="map-head"><h2 id="titleA">View A</h2><div class="view-controls"><select id="ka" class="k-picker" aria-label="View A community count"></select><select id="qa" class="q-picker" aria-label="View A geographic neighbor count"></select><select id="pa" class="period-picker" aria-label="View A observation period"></select></div><button id="mapExpandA" aria-expanded="false" aria-controls="mapA" aria-label="Expand map A">Expand</button></div><div id="mapA" class="map"></div><div class="map-selection" id="mapSelectionA" aria-live="polite">Selected stations: 0</div><div class="map-resize" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize both maps vertically and adjust width split" data-map="mapA" aria-controls="mapA mapB" aria-valuemin="260" aria-valuenow="440" title="Drag vertically to resize both maps; drag sideways to adjust their width split. Arrow keys also resize."></div></section>
-<section class="panel mapPanel"><div class="map-head"><h2 id="titleB">View B</h2><div class="view-controls"><select id="kb" class="k-picker" aria-label="View B community count"></select><select id="qb" class="q-picker" aria-label="View B geographic neighbor count"></select><select id="pb" class="period-picker" aria-label="View B observation period"></select></div><button id="mapExpandB" aria-expanded="false" aria-controls="mapB" aria-label="Expand map B">Expand</button></div><div id="mapB" class="map"></div><div class="map-selection" id="mapSelectionB" aria-live="polite">Selected stations: 0</div><div class="map-resize" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize both maps vertically and adjust width split" data-map="mapB" aria-controls="mapA mapB" aria-valuemin="260" aria-valuenow="440" title="Drag vertically to resize both maps; drag sideways to adjust their width split. Arrow keys also resize."></div></section>
-<section class="panel" id="embeddingPanel"><div class="embedding-head"><h2>Spectral embeddings</h2><div class="embedding-controls"><div id="embeddingMethod" class="projection-controls" role="group" aria-label="Embedding projection"><button data-method="pca" aria-pressed="false">PCA</button><button data-method="tsne" aria-pressed="true">t-SNE</button></div><button id="embeddingExpand" aria-expanded="false">Expand</button></div></div><div class="embedding-grid"><div class="embedding-view"><div class="embedding-head"><h2 id="embeddingTitle">View A</h2><div class="embedding-controls"><button class="zoom-button" id="embeddingZoomIn" aria-label="Zoom in embedding A">+</button><button class="zoom-button" id="embeddingZoomOut" aria-label="Zoom out embedding A">−</button><button id="embeddingReset">Reset</button></div></div><svg id="embedding" role="img"></svg><p class="embedding-note" id="embeddingNote" aria-live="polite"></p></div><div class="embedding-view"><div class="embedding-head"><h2 id="embeddingTitleB">View B</h2><div class="embedding-controls"><button class="zoom-button" id="embeddingZoomInB" aria-label="Zoom in embedding B">+</button><button class="zoom-button" id="embeddingZoomOutB" aria-label="Zoom out embedding B">−</button><button id="embeddingResetB">Reset</button></div></div><svg id="embeddingB" role="img"></svg><p class="embedding-note" id="embeddingNoteB" aria-live="polite"></p></div></div><p class="embedding-note">Select stations in either plot to locate them on both maps. Shift-click adds/removes selections.</p><div id="detail" hidden></div></section>
+<section class="panel mapPanel"><div class="map-head"><h2 id="titleA">View A</h2><div class="view-controls"><select id="ka" class="k-picker" aria-label="View A community count"></select><select id="qa" class="q-picker" aria-label="View A geographic neighbor count"></select><select id="pa" class="period-picker" aria-label="View A observation period"></select></div><button id="mapExpandA" aria-expanded="false" aria-controls="mapA" aria-label="Expand map A">Expand</button></div><div class="playback-spacer" aria-hidden="true"></div><div id="mapA" class="map"></div><div class="map-selection" id="mapSelectionA" aria-live="polite">Selected stations: 0</div><div class="map-resize" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize both maps vertically and adjust width split" data-map="mapA" aria-controls="mapA mapB" aria-valuemin="260" aria-valuenow="440" title="Drag vertically to resize both maps; drag sideways to adjust their width split. Arrow keys also resize."></div></section>
+<section class="panel mapPanel"><div class="map-head"><h2 id="titleB">View B</h2><div class="view-controls"><select id="kb" class="k-picker" aria-label="View B community count"></select><select id="qb" class="q-picker" aria-label="View B geographic neighbor count"></select><select id="pb" class="period-picker" aria-label="View B observation period"></select></div><button id="mapExpandB" aria-expanded="false" aria-controls="mapB" aria-label="Expand map B">Expand</button></div><div class="playback" aria-label="Monthly playback">
+<label for="playbackMonth">Monthly playback</label>
+<button id="playbackToggle" aria-pressed="false">Play</button>
+<input id="playbackMonth" type="range" min="1" max="12" step="1" value="1" aria-describedby="playbackHelp">
+<output id="playbackLabel" for="playbackMonth" aria-live="polite">January</output>
+<details class="playback-info"><summary aria-label="About monthly playback">ⓘ</summary><div id="playbackHelp"><ul>
+<li>Months pool data across <strong>2023–2025</strong>.</li>
+<li><strong>Play</strong> or move the slider to change View B’s month.</li>
+<li><strong>View A</strong> is the full-period reference; both views use <strong>View B’s K</strong> and <strong>q = 7</strong>.</li>
+<li><strong>Orange rings</strong> mark reassigned stations. Dot positions stay fixed.</li>
+</ul></div></details>
+</div><div id="mapB" class="map"></div><div class="map-selection" id="mapSelectionB" aria-live="polite">Selected stations: 0</div><div class="map-resize" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="Resize both maps vertically and adjust width split" data-map="mapB" aria-controls="mapA mapB" aria-valuemin="260" aria-valuenow="440" title="Drag vertically to resize both maps; drag sideways to adjust their width split. Arrow keys also resize."></div></section>
+<div id="comparisonSummary" class="comparison-summary" role="status"></div>
+<section class="panel" id="embeddingPanel"><div class="embedding-head"><h2>Spectral embeddings: 2D projections of station relationships learned from daily bike-use patterns</h2><div class="embedding-controls"><div id="embeddingMethod" class="projection-controls" role="group" aria-label="Embedding projection"><button data-method="pca" aria-pressed="false">PCA</button><button data-method="tsne" aria-pressed="true">t-SNE</button></div><button id="embeddingExpand" aria-expanded="false">Expand</button></div></div><p class="embedding-explanation" id="embeddingExplanation"></p><div class="embedding-grid"><div class="embedding-view"><div class="embedding-head"><h2 id="embeddingTitle">View A</h2><div class="embedding-controls"><button class="zoom-button" id="embeddingZoomIn" aria-label="Zoom in embedding A">+</button><button class="zoom-button" id="embeddingZoomOut" aria-label="Zoom out embedding A">−</button><button id="embeddingReset">Reset</button></div></div><svg id="embedding" role="img"></svg></div><div class="embedding-view"><div class="embedding-head"><h2 id="embeddingTitleB">View B</h2><div class="embedding-controls"><button class="zoom-button" id="embeddingZoomInB" aria-label="Zoom in embedding B">+</button><button class="zoom-button" id="embeddingZoomOutB" aria-label="Zoom out embedding B">−</button><button id="embeddingResetB">Reset</button></div></div><svg id="embeddingB" role="img"></svg></div></div><div id="detail" hidden></div></section>
 <div class="bottom">
 <section class="panel" id="profilePanel"><h2 id="profileHeading">Daily normalized activity (All communities)</h2><svg id="profiles"></svg><div class="legend" aria-label="Highlight activity curve"><button data-profile="0" aria-pressed="false"><span style="background:#2166ac"></span>Weekday departures</button><button data-profile="1" aria-pressed="false"><span style="background:#b2182b"></span>Weekday arrivals</button><button data-profile="2" aria-pressed="false"><span style="background:#67a9cf"></span>Weekend departures</button><button data-profile="3" aria-pressed="false"><span style="background:#ef8a62"></span>Weekend arrivals</button></div></section>
 <section class="panel sensitivity-panel"><h2>Temporal reproducibility (q = 7)</h2><div class="metric-chart"><svg id="metrics" role="img" aria-label="Month and season mean ARI by number of communities, fixed q7"></svg><div id="metricTooltip" class="metric-tooltip" role="status" aria-live="polite" hidden><span id="metricTooltipLabel"></span><strong id="metricTooltipValue"></strong><button id="metricTooltipClose" aria-label="Unpin ARI value" hidden>×</button></div></div></section>
 <section class="panel" id="qPanel"><h2>q sensitivity (K = 26)</h2><svg id="qMetrics" role="img" aria-label="ARI versus q7 at fixed K26 across geographic neighbor counts q4 to q12"></svg></section>
 </div>
 </main>
+<div id="guideHighlight" aria-hidden="true" hidden></div>
+<dialog id="guideDialog" aria-labelledby="guideTitle" aria-describedby="guideText">
+<div class="guide-top"><span id="guideProgress"></span><button id="guideSkip">Skip tour</button></div>
+<div class="guide-heading"><span id="guideIcon" aria-hidden="true"></span><h2 id="guideTitle"></h2></div><div id="guideText"></div>
+<div class="guide-track" aria-hidden="true"><div id="guideMeter"></div></div>
+<div class="guide-actions"><button id="guideBack">Back</button><button id="guideNext">Next</button></div>
+</dialog>
 <script src="vendor/d3.min.js"></script><script src="vendor/leaflet.js"></script><script src="boundaries.js"></script><script src="data.js"></script><script src="embedding_tsne.js"></script><script src="community_boundaries.js"></script><script src="q_sensitivity.js"></script><script src="app.js"></script>
 </body></html>
