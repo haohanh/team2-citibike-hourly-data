@@ -208,3 +208,11 @@ View visibility buttons independently toggle maps, embeddings, and sensitivity
 plots. Map headers remain available for K/period controls when maps are hidden.
 Selected embedding dots are larger and unselected dots dim; dark outlines are
 removed. Orange outlines still mark reassignments when enabled.
+
+## GitHub Pages
+
+The `Publish interactive website` workflow publishes this folder at
+https://haohanh.github.io/team2-citibike-hourly-data/.
+In repository Settings → Pages, set Source to GitHub Actions once, then run
+this workflow from Actions. Later changes to `interactive/` on `main` deploy
+automatically. The deployment uploads only this folder, not raw data or outputs.
